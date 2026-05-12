@@ -1,0 +1,483 @@
+/* ═══════════════════════════════════════════
+   末世召唤师 — 战斗界面样式
+   ═══════════════════════════════════════════ */
+
+/* 战斗立绘 */
+.battle-sprite {
+    text-align: center;
+    padding: 4px 0;
+}
+
+.creature-sprite-img {
+    max-width: 128px;
+    max-height: 128px;
+    border-radius: 8px;
+    image-rendering: pixelated;
+    border: 2px solid var(--border-color);
+    background: rgba(0,0,0,0.3);
+}
+
+.creature-sprite-img[src=""],
+.creature-sprite-img:not([src]) {
+    display: none;
+}
+
+#battle-container {
+    background: var(--bg-primary);
+    border: 2px solid var(--border-bright);
+    border-radius: 4px;
+    width: 700px;
+    max-width: 95vw;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 12px;
+}
+
+/* ═══ 变异兽信息栏 ═══ */
+.battle-creature-info {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    padding: 10px 14px;
+}
+
+.creature-name-line {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.creature-name {
+    color: var(--text-highlight);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.creature-level {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.creature-type {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 2px;
+    border: 1px solid;
+}
+
+/* HP 条 */
+.hp-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.hp-label {
+    color: var(--text-secondary);
+    font-size: 11px;
+    min-width: 18px;
+}
+
+.hp-bar-bg {
+    flex: 1;
+    height: 10px;
+    background: var(--bg-primary);
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.hp-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    background: var(--hp-green);
+}
+
+.hp-bar.hp-medium {
+    background: var(--hp-yellow);
+}
+
+.hp-bar.hp-low {
+    background: var(--hp-red);
+    animation: hpPulse 1s infinite;
+}
+
+@keyframes hpPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.hp-text {
+    color: var(--text-secondary);
+    font-size: 11px;
+    min-width: 60px;
+    text-align: right;
+}
+
+/* EXP 条 */
+.exp-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.exp-label {
+    color: var(--text-secondary);
+    font-size: 10px;
+    min-width: 22px;
+}
+
+.exp-bar-bg {
+    flex: 1;
+    height: 5px;
+    background: var(--bg-primary);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.exp-bar {
+    height: 100%;
+    background: var(--exp-blue);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+}
+
+/* 状态效果 */
+.creature-status {
+    font-size: 11px;
+    min-height: 16px;
+    margin-top: 2px;
+}
+
+.status-effect {
+    display: inline-block;
+    padding: 0 4px;
+    margin-right: 4px;
+    border-radius: 2px;
+    font-size: 10px;
+}
+
+.status-burn { background: #4a1111; color: var(--color-fire); border: 1px solid var(--color-fire); }
+.status-poison { background: #2a1144; color: var(--color-dark); border: 1px solid var(--color-dark); }
+.status-paralyze { background: #443a11; color: var(--color-electric); border: 1px solid var(--color-electric); }
+.status-freeze { background: #112a44; color: var(--color-ice); border: 1px solid var(--color-ice); }
+.status-sleep { background: #1a1a2a; color: #8888cc; border: 1px solid #8888cc; }
+.status-confuse { background: #2a1a2a; color: #cc88cc; border: 1px solid #cc88cc; }
+
+/* ═══ 战斗场景 ═══ */
+#battle-scene {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    padding: 12px;
+    min-height: 120px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.battle-log {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.battle-log-line {
+    color: var(--text-primary);
+    animation: logFadeIn 0.3s ease-out;
+}
+
+@keyframes logFadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.battle-log-damage {
+    color: var(--color-danger);
+}
+
+.battle-log-heal {
+    color: var(--color-heal);
+}
+
+.battle-log-effect {
+    color: var(--color-electric);
+}
+
+.battle-log-critical {
+    color: var(--color-item);
+    font-weight: bold;
+}
+
+.battle-log-miss {
+    color: var(--text-dim);
+    font-style: italic;
+}
+
+.battle-log-capture {
+    color: var(--color-npc);
+}
+
+.battle-log-levelup {
+    color: var(--color-event);
+    font-weight: bold;
+}
+
+/* ═══ 战斗菜单 ═══ */
+#battle-menu {
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    background: var(--bg-secondary);
+    padding: 8px;
+    min-height: 100px;
+}
+
+.battle-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.battle-action-row {
+    display: contents;
+}
+
+.battle-action {
+    padding: 10px 16px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+}
+
+.battle-action.selected {
+    background: var(--bg-tertiary);
+    border-color: var(--border-bright);
+    color: var(--text-highlight);
+}
+
+.battle-action:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--border-bright);
+}
+
+/* 技能菜单 */
+.skill-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.skill-slot {
+    padding: 10px 12px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.skill-slot.selected {
+    background: var(--bg-tertiary);
+    border-color: var(--border-bright);
+}
+
+.skill-slot:hover {
+    background: var(--bg-tertiary);
+}
+
+.skill-name {
+    color: var(--text-highlight);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.skill-type-badge {
+    font-size: 10px;
+    padding: 0 3px;
+    border-radius: 2px;
+    border: 1px solid;
+}
+
+.skill-pp {
+    font-size: 11px;
+}
+
+.skill-pp-low {
+    color: var(--color-danger);
+}
+
+/* 换兽菜单 */
+.swap-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.swap-creature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.swap-creature.selected {
+    background: var(--bg-tertiary);
+    border-color: var(--border-bright);
+}
+
+.swap-creature:hover {
+    background: var(--bg-tertiary);
+}
+
+.swap-creature.fainted {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.swap-creature-name {
+    color: var(--text-highlight);
+    font-size: 13px;
+    min-width: 80px;
+}
+
+.swap-creature-level {
+    color: var(--text-secondary);
+    font-size: 11px;
+    min-width: 40px;
+}
+
+.swap-creature-hp {
+    flex: 1;
+}
+
+.swap-back {
+    padding: 8px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background: var(--bg-panel);
+}
+
+.swap-back:hover {
+    color: var(--text-highlight);
+    background: var(--bg-tertiary);
+}
+
+/* 物品菜单 */
+.item-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.item-slot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.item-slot.selected {
+    background: var(--bg-tertiary);
+    border-color: var(--border-bright);
+}
+
+.item-slot:hover {
+    background: var(--bg-tertiary);
+}
+
+.item-name {
+    color: var(--text-highlight);
+    font-size: 13px;
+    flex: 1;
+}
+
+.item-count {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* 战斗胜利面板 */
+.battle-victory {
+    text-align: center;
+    padding: 16px;
+}
+
+.victory-title {
+    color: var(--color-event);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.victory-exp {
+    color: var(--text-primary);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.victory-levelup {
+    color: var(--color-electric);
+    font-size: 14px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.victory-learn {
+    color: var(--color-npc);
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+/* 属性标签颜色 */
+.type-fire { color: var(--color-fire); border-color: var(--color-fire); }
+.type-water { color: var(--color-water); border-color: var(--color-water); }
+.type-grass { color: var(--color-grass); border-color: var(--color-grass); }
+.type-electric { color: var(--color-electric); border-color: var(--color-electric); }
+.type-ice { color: var(--color-ice); border-color: var(--color-ice); }
+.type-rock { color: var(--color-rock); border-color: var(--color-rock); }
+.type-bug { color: var(--color-bug); border-color: var(--color-bug); }
+.type-dark { color: var(--color-dark); border-color: var(--color-dark); }
+.type-light { color: var(--color-light); border-color: var(--color-light); }
+.type-steel { color: var(--color-steel); border-color: var(--color-steel); }
+.type-dragon { color: var(--color-dragon); border-color: var(--color-dragon); }
+.type-normal { color: var(--color-normal); border-color: var(--color-normal); }
+
+/* 属性克制提示 */
+.effectiveness-super {
+    color: var(--color-event);
+    font-weight: bold;
+}
+
+.effectiveness-not-very {
+    color: var(--text-dim);
+}
+
+.effectiveness-none {
+    color: var(--text-dim);
+    font-style: italic;
+}

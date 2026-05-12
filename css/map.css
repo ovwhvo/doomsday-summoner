@@ -1,0 +1,682 @@
+/* ═══════════════════════════════════════════
+   末世召唤师 — 地图与游戏主界面样式
+   ═══════════════════════════════════════════ */
+
+/* ═══ 状态栏 ═══ */
+#status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 16px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+    min-height: 32px;
+    flex-shrink: 0;
+}
+
+.status-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.player-label {
+    color: var(--text-highlight);
+    font-weight: bold;
+}
+
+.player-title {
+    color: var(--color-event);
+    font-size: 12px;
+}
+
+.player-level {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.status-center {
+    text-align: center;
+}
+
+.area-name {
+    color: var(--color-npc);
+    font-size: 14px;
+}
+
+.status-right {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.game-time {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.game-weather {
+    color: var(--color-electric);
+    font-size: 12px;
+}
+
+/* ═══ 主游戏区域 ═══ */
+#game-main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* ═══ 地图容器 ═══ */
+#map-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    min-width: 0;
+}
+
+#map-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+#map-title {
+    color: var(--text-highlight);
+}
+
+#map-grid {
+    flex: 1;
+    display: grid;
+    gap: var(--tile-gap);
+    justify-content: center;
+    align-content: center;
+    padding: 8px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    overflow: auto;
+    min-height: 0;
+}
+
+#map-exits {
+    padding: 4px 8px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.exit-hint {
+    color: var(--text-dim);
+}
+
+/* ═══ 地图格子 ═══ */
+.tile {
+    width: var(--tile-size);
+    height: var(--tile-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1;
+    position: relative;
+    transition: background-color 0.15s;
+}
+
+/* 地形类型 */
+.tile-floor { color: var(--text-dim); background: var(--bg-panel); }
+.tile-grass { color: #3a7a3a; background: #0c1a0c; }
+.tile-wall { color: #556677; background: #1a2a3a; cursor: not-allowed; }
+.tile-road { color: #6a6a5a; background: #141410; }
+.tile-water { color: var(--color-water); background: #0a1428; }
+.tile-tree { color: #2a6a2a; background: #081408; }
+.tile-ruins { color: #6a6a6a; background: #121212; }
+.tile-desk { color: #5a4a3a; background: #141008; }
+.tile-door { color: var(--color-item); background: #1a1808; }
+.tile-chest { color: var(--color-item); background: #1a1808; }
+.tile-safe { color: var(--color-heal); background: #0a1a10; }
+.tile-stairs { color: #aaa; background: var(--bg-panel); }
+
+/* 特殊标记 */
+.tile-player {
+    color: var(--color-player) !important;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    z-index: 10;
+    animation: playerPulse 1.5s infinite;
+}
+
+@keyframes playerPulse {
+    0%, 100% { text-shadow: 0 0 6px rgba(255, 255, 255, 0.4); }
+    50% { text-shadow: 0 0 12px rgba(255, 255, 255, 0.8); }
+}
+
+.tile-npc {
+    color: var(--color-npc) !important;
+    font-weight: bold;
+}
+
+.tile-enemy {
+    color: var(--color-danger) !important;
+    animation: enemyBlink 2s infinite;
+}
+
+@keyframes enemyBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.tile-event {
+    color: var(--color-event) !important;
+    animation: eventGlow 1.5s infinite;
+}
+
+@keyframes eventGlow {
+    0%, 100% { text-shadow: 0 0 4px rgba(255, 170, 0, 0.3); }
+    50% { text-shadow: 0 0 10px rgba(255, 170, 0, 0.8); }
+}
+
+.tile-item {
+    color: var(--color-item) !important;
+}
+
+.tile-heal {
+    color: var(--color-heal) !important;
+}
+
+/* 方向指示 */
+.tile::after {
+    content: '';
+    position: absolute;
+    font-size: 8px;
+}
+
+/* ═══ 信息面板 ═══ */
+#info-panel {
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 8px 8px 0;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.panel-title {
+    color: var(--border-bright);
+    font-size: 12px;
+    text-align: center;
+    padding: 4px 0;
+    letter-spacing: 2px;
+}
+
+/* ═══ 契约兽概览 ═══ */
+#team-preview {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    padding: 4px;
+}
+
+.team-member {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--bg-secondary);
+}
+
+.team-member:last-child {
+    border-bottom: none;
+}
+
+.team-member-name {
+    color: var(--text-highlight);
+    min-width: 60px;
+}
+
+.team-member-level {
+    color: var(--text-secondary);
+    font-size: 11px;
+    min-width: 40px;
+}
+
+.team-member-hp-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--bg-primary);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.team-member-hp-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s;
+}
+
+.team-member-hp-text {
+    color: var(--text-secondary);
+    font-size: 10px;
+    min-width: 50px;
+    text-align: right;
+}
+
+.team-empty {
+    color: var(--text-dim);
+    font-size: 11px;
+    padding: 4px 8px;
+    text-align: center;
+}
+
+/* ═══ 小地图 ═══ */
+#minimap-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    padding: 4px;
+}
+
+#minimap {
+    font-size: 8px;
+    line-height: 1.1;
+    letter-spacing: 0px;
+    padding: 4px;
+    text-align: center;
+    color: var(--text-dim);
+    white-space: pre;
+    overflow: hidden;
+}
+
+.minimap-player {
+    color: var(--color-player);
+    font-weight: bold;
+}
+
+.minimap-npc {
+    color: var(--color-npc);
+}
+
+.minimap-enemy {
+    color: var(--color-danger);
+}
+
+.minimap-exit {
+    color: var(--color-item);
+}
+
+/* ═══ 任务面板 ═══ */
+#quest-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    padding: 4px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.quest-item {
+    padding: 4px 8px;
+    font-size: 11px;
+    border-bottom: 1px solid var(--bg-secondary);
+}
+
+.quest-item:last-child {
+    border-bottom: none;
+}
+
+.quest-main {
+    color: var(--color-event);
+}
+
+.quest-side {
+    color: var(--text-secondary);
+}
+
+.quest-marker {
+    color: var(--color-item);
+    margin-right: 4px;
+}
+
+/* ═══ 消息日志 ═══ */
+#message-log {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 6px 16px;
+    font-size: 12px;
+    height: 80px;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+#messages {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.message {
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.message .msg-prefix {
+    color: var(--text-dim);
+}
+
+.message.msg-story {
+    color: var(--color-event);
+}
+
+.message.msg-battle {
+    color: var(--color-danger);
+}
+
+.message.msg-item {
+    color: var(--color-item);
+}
+
+.message.msg-heal {
+    color: var(--color-heal);
+}
+
+.message.msg-system {
+    color: var(--color-npc);
+}
+
+.message.msg-npc {
+    color: var(--color-npc);
+}
+
+/* ═══ 操作栏 ═══ */
+#action-bar {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 6px 16px;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.key-hint {
+    color: var(--text-dim);
+}
+
+/* ═══ 对话框 ═══ */
+#dialog-box {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-bright);
+    border-radius: 4px;
+    padding: 20px 24px;
+    max-width: 600px;
+    width: 80%;
+    position: relative;
+}
+
+.dialog-speaker {
+    color: var(--color-npc);
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dialog-text {
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 60px;
+}
+
+.dialog-hint {
+    text-align: right;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 8px;
+    animation: blink 2s infinite;
+}
+
+/* ═══ 选择框 ═══ */
+#choice-box {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-bright);
+    border-radius: 4px;
+    padding: 20px 24px;
+    min-width: 300px;
+}
+
+.choice-title {
+    color: var(--text-highlight);
+    font-size: 15px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.choice-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.choice-option {
+    padding: 10px 16px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.choice-option.selected {
+    background: var(--bg-tertiary);
+    border-color: var(--border-bright);
+    color: var(--text-highlight);
+}
+
+.choice-option:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--border-bright);
+}
+
+/* ═══ 捕捉覆盖层 ═══ */
+#capture-container {
+    text-align: center;
+    padding: 40px;
+}
+
+#capture-text {
+    font-size: 18px;
+    color: var(--text-highlight);
+    margin-bottom: 20px;
+}
+
+#capture-animation {
+    font-size: 32px;
+    margin: 20px 0;
+}
+
+#capture-result {
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+/* ═══ 进化覆盖层 ═══ */
+#evolution-container {
+    text-align: center;
+    padding: 40px;
+}
+
+#evolution-text {
+    font-size: 18px;
+    color: var(--color-event);
+    line-height: 2;
+}
+
+/* ═══ 世界地图 ═══ */
+#worldmap-container {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-bright);
+    border-radius: 4px;
+    padding: 20px;
+    min-width: 350px;
+}
+
+#worldmap-title {
+    text-align: center;
+    color: var(--text-highlight);
+    font-size: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#worldmap-grid {
+    margin: 12px 0;
+}
+
+#worldmap-legend {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
+}
+
+#worldmap-legend span {
+    margin: 0 8px;
+}
+
+/* ═══ 移动端虚拟控制 ═══ */
+#mobile-controls {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px;
+    background: rgba(10,14,20,0.95);
+    border-top: 1px solid var(--border-color);
+    z-index: 50;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+#dpad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.dpad-mid-row {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+}
+
+.dpad-center {
+    width: 44px;
+    height: 44px;
+}
+
+.dpad-btn {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border-bright);
+    background: var(--bg-tertiary);
+    color: var(--text-highlight);
+    font-size: 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dpad-btn:active {
+    background: var(--border-bright);
+}
+
+#action-btns {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 240px;
+}
+
+.act-btn {
+    width: 52px;
+    height: 44px;
+    border: 1px solid var(--border-bright);
+    background: var(--bg-tertiary);
+    color: var(--text-highlight);
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    line-height: 1.2;
+}
+
+.act-btn small {
+    font-size: 9px;
+    color: var(--text-secondary);
+}
+
+.act-btn:active {
+    background: var(--border-bright);
+}
+
+.act-e { border-color: var(--color-npc); }
+.act-f { border-color: var(--color-danger); }
+.act-m { border-color: var(--color-event); }
+.act-esc { border-color: var(--color-heal); }
+
+/* 传送光柱 */
+.tile-pylon {
+    color: var(--color-event) !important;
+    animation: pylonGlow 2s infinite;
+    text-shadow: 0 0 8px rgba(255,170,0,0.6);
+}
+
+@keyframes pylonGlow {
+    0%,100% { text-shadow: 0 0 6px rgba(255,170,0,0.4); }
+    50% { text-shadow: 0 0 16px rgba(255,170,0,1); }
+}
+
+/* 主线引导提示 */
+#quest-guide {
+    position: fixed;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10,14,20,0.9);
+    border: 1px solid var(--color-event);
+    padding: 6px 16px;
+    font-size: 12px;
+    color: var(--color-event);
+    border-radius: 4px;
+    z-index: 30;
+    pointer-events: none;
+    text-align: center;
+}
+
+/* ═══ 响应式 ═══ */
+@media (max-width: 900px) {
+    #info-panel { display: none; }
+    #mobile-controls { display: flex; }
+    .tile { width: 22px; height: 22px; font-size: 11px; }
+    #message-log { height: 50px; }
+    #action-bar { display: none; }
+}

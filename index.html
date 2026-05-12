@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>末世召唤师</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/map.css">
+    <link rel="stylesheet" href="css/battle.css">
+    <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+    <!-- 标题画面 -->
+    <div id="title-screen" class="screen active">
+        <div class="title-container">
+            <h1 class="title-main">末 世 召 唤 师</h1>
+            <p class="title-sub">— APOCALYPSE SUMMONER —</p>
+            <div class="title-divider">═══════════════════════</div>
+            <p class="title-desc">大异变之后的世界，等待你的探索</p>
+            <div class="title-menu">
+                <div class="menu-item selected" data-action="new-game">▶ 开始新游戏</div>
+                <div class="menu-item" data-action="load-game">  继续游戏</div>
+            </div>
+            <p class="title-hint">按 Enter 确认 / ↑↓ 选择</p>
+        </div>
+    </div>
+
+    <!-- 剧情演出画面 -->
+    <div id="story-screen" class="screen">
+        <div class="story-container">
+            <div id="story-text" class="story-text"></div>
+            <div class="story-hint">按任意键继续...</div>
+        </div>
+    </div>
+
+    <!-- 游戏主界面 -->
+    <div id="game-screen" class="screen">
+        <!-- 顶部状态栏 -->
+        <div id="status-bar">
+            <div class="status-left">
+                <span id="player-name" class="player-label">？？？</span>
+                <span id="player-title" class="player-title">觉醒者</span>
+                <span id="player-level" class="player-level">Lv.1</span>
+            </div>
+            <div class="status-center">
+                <span id="current-area" class="area-name">【教室】</span>
+            </div>
+            <div class="status-right">
+                <span id="game-time" class="game-time">第1天 白天</span>
+                <span id="game-weather" class="game-weather">晴</span>
+            </div>
+        </div>
+
+        <!-- 主游戏区域 -->
+        <div id="game-main">
+            <!-- 左侧：地图 -->
+            <div id="map-container">
+                <div id="map-header">
+                    <span id="map-title">【教室】</span>
+                    <span id="map-coords">坐标: (3, 4)</span>
+                </div>
+                <div id="map-grid"></div>
+                <div id="map-exits">
+                    <span class="exit-hint">↑北:走廊  ↓南:操场</span>
+                </div>
+            </div>
+
+            <!-- 右侧：信息面板 -->
+            <div id="info-panel">
+                <!-- 当前契约兽概览 -->
+                <div id="team-preview">
+                    <div class="panel-title">═══ 契约兽 ═══</div>
+                    <div id="team-list"></div>
+                </div>
+
+                <!-- 小地图 -->
+                <div id="minimap-panel">
+                    <div class="panel-title">═══ 区域地图 ═══</div>
+                    <div id="minimap"></div>
+                </div>
+
+                <!-- 任务追踪 -->
+                <div id="quest-panel">
+                    <div class="panel-title">═══ 任务 ═══</div>
+                    <div id="quest-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 消息日志 -->
+        <div id="message-log">
+            <div id="messages"></div>
+        </div>
+
+        <!-- 底部操作提示 -->
+        <div id="action-bar">
+            <span class="key-hint">[WASD] 移动</span>
+            <span class="key-hint">[E] 互动</span>
+            <span class="key-hint">[F] 遇怪/探索</span>
+            <span class="key-hint">[M] 世界地图</span>
+            <span class="key-hint">[I] 背包</span>
+            <span class="key-hint">[C] 契约兽</span>
+            <span class="key-hint">[ESC] 保存</span>
+        </div>
+
+        <!-- 移动端虚拟控制 -->
+        <div id="mobile-controls">
+            <div id="dpad">
+                <button class="dpad-btn dpad-up" data-key="w">↑</button>
+                <div class="dpad-mid-row">
+                    <button class="dpad-btn dpad-left" data-key="a">←</button>
+                    <div class="dpad-center"></div>
+                    <button class="dpad-btn dpad-right" data-key="d">→</button>
+                </div>
+                <button class="dpad-btn dpad-down" data-key="s">↓</button>
+            </div>
+            <div id="action-btns">
+                <button class="act-btn act-e" data-key="e">E<br><small>互动</small></button>
+                <button class="act-btn act-f" data-key="f">F<br><small>遇怪</small></button>
+                <button class="act-btn act-m" data-key="m">M<br><small>地图</small></button>
+                <button class="act-btn act-i" data-key="i">I<br><small>背包</small></button>
+                <button class="act-btn act-c" data-key="c">C<br><small>契约</small></button>
+                <button class="act-btn act-esc" data-key="escape">💾<br><small>保存</small></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 对话框覆盖层 -->
+    <div id="dialog-overlay" class="overlay hidden">
+        <div id="dialog-box">
+            <div id="dialog-speaker" class="dialog-speaker"></div>
+            <div id="dialog-text" class="dialog-text"></div>
+            <div class="dialog-hint">按 Enter/E 继续</div>
+        </div>
+    </div>
+
+    <!-- 选择框覆盖层 -->
+    <div id="choice-overlay" class="overlay hidden">
+        <div id="choice-box">
+            <div id="choice-title" class="choice-title"></div>
+            <div id="choice-options" class="choice-options"></div>
+        </div>
+    </div>
+
+    <!-- 战斗界面覆盖层 -->
+    <div id="battle-overlay" class="overlay hidden">
+        <div id="battle-container">
+            <!-- 敌方立绘 -->
+            <div id="enemy-sprite" class="battle-sprite">
+                <img id="enemy-sprite-img" src="" alt="" class="creature-sprite-img">
+            </div>
+
+            <!-- 敌方信息 -->
+            <div id="enemy-info" class="battle-creature-info">
+                <div class="creature-name-line">
+                    <span id="enemy-name" class="creature-name"></span>
+                    <span id="enemy-level" class="creature-level"></span>
+                    <span id="enemy-type" class="creature-type"></span>
+                </div>
+                <div class="hp-bar-container">
+                    <span class="hp-label">HP</span>
+                    <div class="hp-bar-bg">
+                        <div id="enemy-hp-bar" class="hp-bar"></div>
+                    </div>
+                    <span id="enemy-hp-text" class="hp-text"></span>
+                </div>
+                <div id="enemy-status" class="creature-status"></div>
+            </div>
+
+            <!-- 战斗场景文字 -->
+            <div id="battle-scene">
+                <div id="battle-log" class="battle-log"></div>
+            </div>
+
+            <!-- 己方立绘 -->
+            <div id="ally-sprite" class="battle-sprite">
+                <img id="ally-sprite-img" src="" alt="" class="creature-sprite-img">
+            </div>
+
+            <!-- 己方信息 -->
+            <div id="ally-info" class="battle-creature-info">
+                <div class="creature-name-line">
+                    <span id="ally-name" class="creature-name"></span>
+                    <span id="ally-level" class="creature-level"></span>
+                    <span id="ally-type" class="creature-type"></span>
+                </div>
+                <div class="hp-bar-container">
+                    <span class="hp-label">HP</span>
+                    <div class="hp-bar-bg">
+                        <div id="ally-hp-bar" class="hp-bar"></div>
+                    </div>
+                    <span id="ally-hp-text" class="hp-text"></span>
+                </div>
+                <div id="ally-exp-bar-container" class="exp-bar-container">
+                    <span class="exp-label">EXP</span>
+                    <div class="exp-bar-bg">
+                        <div id="ally-exp-bar" class="exp-bar"></div>
+                    </div>
+                </div>
+                <div id="ally-status" class="creature-status"></div>
+            </div>
+
+            <!-- 战斗菜单 -->
+            <div id="battle-menu">
+                <div id="battle-actions" class="battle-actions">
+                    <div class="battle-action-row">
+                        <div class="battle-action selected" data-action="fight">⚔ 战斗</div>
+                        <div class="battle-action" data-action="bag">🎒 背包</div>
+                    </div>
+                    <div class="battle-action-row">
+                        <div class="battle-action" data-action="swap">🔄 换兽</div>
+                        <div class="battle-action" data-action="flee">🏃 逃跑</div>
+                    </div>
+                </div>
+                <div id="skill-menu" class="skill-menu hidden"></div>
+                <div id="swap-menu" class="swap-menu hidden"></div>
+                <div id="item-menu" class="item-menu hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 世界地图覆盖层 -->
+    <div id="worldmap-overlay" class="overlay hidden">
+        <div id="worldmap-container">
+            <div id="worldmap-title">🗺 世界地图 — 晨光中学</div>
+            <div id="worldmap-grid"></div>
+            <div id="worldmap-legend">
+                <span style="color:var(--color-player)">◆</span> 当前位置
+                <span style="color:var(--color-npc)">■</span> 已探索
+                <span style="color:var(--text-dim)">□</span> 未探索
+            </div>
+            <div class="close-hint">按 M 关闭</div>
+        </div>
+    </div>
+
+    <!-- 通知弹窗 -->
+    <div id="notification-container"></div>
+
+    <!-- 捕捉动画 -->
+    <div id="capture-overlay" class="overlay hidden">
+        <div id="capture-container">
+            <div id="capture-text"></div>
+            <div id="capture-animation"></div>
+            <div id="capture-result"></div>
+        </div>
+    </div>
+
+    <!-- 进化动画 -->
+    <div id="evolution-overlay" class="overlay hidden">
+        <div id="evolution-container">
+            <div id="evolution-text"></div>
+        </div>
+    </div>
+
+    <!-- 加载脚本 -->
+    <script src="js/core/image-loader.js"></script>
+    <script src="js/data/creatures.js"></script>
+    <script src="js/data/skills.js"></script>
+    <script src="js/data/items.js"></script>
+    <script src="js/data/maps.js"></script>
+    <script src="js/data/story.js"></script>
+    <script src="js/core/event.js"></script>
+    <script src="js/core/save.js"></script>
+    <script src="js/core/input.js"></script>
+    <script src="js/systems/map.js"></script>
+    <script src="js/systems/battle.js"></script>
+    <script src="js/systems/capture.js"></script>
+    <script src="js/systems/evolution.js"></script>
+    <script src="js/systems/inventory.js"></script>
+    <script src="js/systems/quest.js"></script>
+    <script src="js/ui/hud.js"></script>
+    <script src="js/ui/dialog.js"></script>
+    <script src="js/ui/menu.js"></script>
+    <script src="js/ui/notifications.js"></script>
+    <script src="js/core/game.js"></script>
+</body>
+</html>
